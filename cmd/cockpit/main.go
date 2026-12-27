@@ -1,4 +1,4 @@
-// Command cln is a cross-platform CLI device cleaner.
+// Command cockpit is a cross-platform CLI device cleaner.
 package main
 
 import (
@@ -8,7 +8,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/adhemukhlis/cln/internal/app"
+	"github.com/adhemukhlis/cockpit/internal/app"
 )
 
 // Set at build time via -ldflags "-X main.version=...".
@@ -35,7 +35,7 @@ func run() int {
 	case errors.Is(err, app.ErrUsage):
 		return 2
 	default:
-		fmt.Fprintln(os.Stderr, "cln:", err)
+		fmt.Fprintln(os.Stderr, "cockpit:", err)
 		return 1
 	}
 }

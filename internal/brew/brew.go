@@ -19,9 +19,9 @@ const InstallURL = "https://raw.githubusercontent.com/Homebrew/install/HEAD/inst
 // maxScriptBytes caps the downloaded script; the real one is a few dozen KB.
 const maxScriptBytes = 5 << 20
 
-// ErrRoot is returned when cln runs as root: Homebrew and its installer refuse
+// ErrRoot is returned when cockpit runs as root: Homebrew and its installer refuse
 // root and ask for sudo themselves when they need it.
-var ErrRoot = errors.New("homebrew refuses to run as root; run cln without sudo")
+var ErrRoot = errors.New("homebrew refuses to run as root; run cockpit without sudo")
 
 // System describes what Find may inspect on the host. Fields are functions so
 // tests can fake them.
@@ -126,7 +126,7 @@ func writeScript(dir string, script []byte) (string, error) {
 }
 
 // ErrNotInstalled is returned when an operation needs brew and none is found.
-var ErrNotInstalled = errors.New("homebrew is not installed; run: cln setup")
+var ErrNotInstalled = errors.New("homebrew is not installed; run: cockpit setup")
 
 // UpgradeSteps returns the maintenance commands, in order: refresh the
 // package index, upgrade everything (casks that update themselves included),

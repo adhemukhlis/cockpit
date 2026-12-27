@@ -149,7 +149,7 @@ linters:
         main:
           allow:
             - $gostd
-            - github.com/adhemukhlis/cln # own module
+            - github.com/adhemukhlis/cockpit # own module
 
     forbidigo:
       forbid:
@@ -198,7 +198,7 @@ linters:
     wrapcheck:
       # Errors from our own internal packages are already wrapped there.
       ignore-package-globs:
-        - github.com/adhemukhlis/cln/*
+        - github.com/adhemukhlis/cockpit/*
       ignore-sigs:
         - .Errorf(
         - errors.New(
@@ -266,7 +266,7 @@ formatters:
       sections:
         - standard
         - default
-        - prefix(github.com/adhemukhlis/cln)
+        - prefix(github.com/adhemukhlis/cockpit)
       custom-order: true # Honor the section order above: stdlib, third-party, local
 
 issues:

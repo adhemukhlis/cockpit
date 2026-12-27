@@ -8,9 +8,9 @@ before:
     - go test ./...
 
 builds:
-  - id: cln
-    main: ./cmd/cln
-    binary: cln
+  - id: cockpit
+    main: ./cmd/cockpit
+    binary: cockpit
     env:
       - CGO_ENABLED=0
     flags:

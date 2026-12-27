@@ -1,4 +1,4 @@
-// Package app implements the cln command-line interface.
+// Package app implements the cockpit command-line interface.
 package app
 
 import (
@@ -12,11 +12,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/adhemukhlis/cln/internal/clean"
-	"github.com/adhemukhlis/cln/internal/config"
-	"github.com/adhemukhlis/cln/internal/ignore"
-	"github.com/adhemukhlis/cln/internal/progress"
-	"github.com/adhemukhlis/cln/internal/scan"
+	"github.com/adhemukhlis/cockpit/internal/clean"
+	"github.com/adhemukhlis/cockpit/internal/config"
+	"github.com/adhemukhlis/cockpit/internal/ignore"
+	"github.com/adhemukhlis/cockpit/internal/progress"
+	"github.com/adhemukhlis/cockpit/internal/scan"
 )
 
 // ErrUsage signals invalid command-line usage; the message has already been printed.
@@ -29,10 +29,10 @@ type BuildInfo struct {
 	Date    string
 }
 
-const usage = `cln - device cleaner
+const usage = `cockpit - device cleaner
 
 Usage:
-  cln [flags] <command>
+  cockpit [flags] <command>
 
 Commands:
   clean      Permanently delete the items in result.json (asks first; -yes skips)
@@ -49,7 +49,7 @@ Flags:
 
 // Run parses args and executes the requested command.
 func Run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer, info BuildInfo) error {
-	flags := flag.NewFlagSet("cln", flag.ContinueOnError)
+	flags := flag.NewFlagSet("cockpit", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	flags.Usage = func() {} // Usage is printed explicitly so write errors are not lost.
 	showVersion := flags.Bool("version", false, "print version and exit")
@@ -102,7 +102,7 @@ func printUsage(w io.Writer, flags *flag.FlagSet) error {
 }
 
 func printVersion(w io.Writer, info BuildInfo) error {
-	_, err := fmt.Fprintf(w, "cln %s (commit %s, built %s)\n", info.Version, info.Commit, info.Date)
+	_, err := fmt.Fprintf(w, "cockpit %s (commit %s, built %s)\n", info.Version, info.Commit, info.Date)
 	if err != nil {
 		return fmt.Errorf("write version: %w", err)
 	}
@@ -125,7 +125,7 @@ func runInit(stdout io.Writer) error {
 }
 
 // runScan finds cleanup candidates under the configured home path and writes
-// result.json to the working directory. It requires config.json from `cln init`
+// result.json to the working directory. It requires config.json from `cockpit init`
 // and skips the paths listed in ignore.json, if present.
 func runScan(ctx context.Context, stdout, stderr io.Writer) error {
 	cfg, err := config.Load(config.FileName)
@@ -196,7 +196,7 @@ func runIgnore(stdout io.Writer) error {
 // confirmation (skipped with -yes). It re-applies ignore.json and refuses any
 // entry outside the configured home.
 func runClean(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) error {
-	flags := flag.NewFlagSet("cln clean", flag.ContinueOnError)
+	flags := flag.NewFlagSet("cockpit clean", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	yes := flags.Bool("yes", false, "delete without asking for confirmation")
 	if err := flags.Parse(args); err != nil {

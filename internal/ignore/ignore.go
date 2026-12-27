@@ -1,4 +1,4 @@
-// Package ignore manages ignore.json, the list of paths cln must leave alone.
+// Package ignore manages ignore.json, the list of paths cockpit must leave alone.
 package ignore
 
 import (
@@ -10,10 +10,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/adhemukhlis/cln/internal/jsonfile"
+	"github.com/adhemukhlis/cockpit/internal/jsonfile"
 )
 
-// FileName is the file created by `cln ignore`.
+// FileName is the file created by `cockpit ignore`.
 const FileName = "ignore.json"
 
 // File is the content of ignore.json.
