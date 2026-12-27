@@ -9,14 +9,14 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/adhemukhlis/cln/internal/brew"
+	"github.com/adhemukhlis/cockpit/internal/brew"
 )
 
-// runUpgrade implements `cln upgrade`: Homebrew maintenance (update, upgrade
+// runUpgrade implements `cockpit upgrade`: Homebrew maintenance (update, upgrade
 // everything without asking, autoremove, cleanup). It takes no flags, does not
-// need `cln init` and never touches the working directory.
+// need `cockpit init` and never touches the working directory.
 func runUpgrade(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) error {
-	flags := flag.NewFlagSet("cln upgrade", flag.ContinueOnError)
+	flags := flag.NewFlagSet("cockpit upgrade", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {

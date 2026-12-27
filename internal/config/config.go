@@ -1,4 +1,4 @@
-// Package config describes the cln configuration file and how to generate it.
+// Package config describes the cockpit configuration file and how to generate it.
 package config
 
 import (
@@ -10,14 +10,14 @@ import (
 	"os/exec"
 	"runtime"
 
-	"github.com/adhemukhlis/cln/internal/jsonfile"
+	"github.com/adhemukhlis/cockpit/internal/jsonfile"
 )
 
-// FileName is the configuration file written by `cln init`.
+// FileName is the configuration file written by `cockpit init`.
 const FileName = "config.json"
 
 // ErrNotInitialized is returned by Load when no config file exists yet.
-var ErrNotInitialized = errors.New("config.json not found; run `cln init` first")
+var ErrNotInitialized = errors.New("config.json not found; run `cockpit init` first")
 
 // Config is the content of the configuration file.
 type Config struct {
@@ -31,7 +31,7 @@ type Path struct {
 	Home string `json:"home"`
 }
 
-// Device describes the machine cln runs on, using Go's GOOS/GOARCH names
+// Device describes the machine cockpit runs on, using Go's GOOS/GOARCH names
 // (os: darwin, linux, windows; arch: amd64, arm64).
 type Device struct {
 	OS   string `json:"os"`
@@ -80,7 +80,7 @@ func Load(path string) (Config, error) {
 		return Config{}, fmt.Errorf("parse %s: %w", path, err)
 	}
 	if cfg.Path.Home == "" {
-		return Config{}, fmt.Errorf("%s: path.home is empty; run `cln init` again", path)
+		return Config{}, fmt.Errorf("%s: path.home is empty; run `cockpit init` again", path)
 	}
 	return cfg, nil
 }

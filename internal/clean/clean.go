@@ -8,8 +8,8 @@ import (
 	"io/fs"
 	"os"
 
-	"github.com/adhemukhlis/cln/internal/ignore"
-	"github.com/adhemukhlis/cln/internal/scan"
+	"github.com/adhemukhlis/cockpit/internal/ignore"
+	"github.com/adhemukhlis/cockpit/internal/scan"
 )
 
 // Item is one path to delete.

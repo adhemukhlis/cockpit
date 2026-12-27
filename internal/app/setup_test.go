@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adhemukhlis/cln/internal/brew"
+	"github.com/adhemukhlis/cockpit/internal/brew"
 )
 
 // brewHost fakes a host where brew is installed at path once *installed is

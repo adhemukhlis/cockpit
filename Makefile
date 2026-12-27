@@ -8,17 +8,17 @@ PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 win
 .PHONY: build run dist snapshot test cover vet lint fix format tidy check clean
 
 build:
-	go build -trimpath -ldflags "$(LDFLAGS)" -o dist/cln$(if $(filter Windows_NT,$(OS)),.exe,) ./cmd/cln
+	go build -trimpath -ldflags "$(LDFLAGS)" -o dist/cockpit$(if $(filter Windows_NT,$(OS)),.exe,) ./cmd/cockpit
 
 run:
-	go run ./cmd/cln $(ARGS)
+	go run ./cmd/cockpit $(ARGS)
 
 dist:
 	@for p in $(PLATFORMS); do \
 		os=$${p%/*}; arch=$${p#*/}; ext=; [ $$os = windows ] && ext=.exe; \
 		echo "building $$os/$$arch"; \
 		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath -ldflags "$(LDFLAGS)" \
-			-o dist/cln-$$os-$$arch$$ext ./cmd/cln || exit 1; \
+			-o dist/cockpit-$$os-$$arch$$ext ./cmd/cockpit || exit 1; \
 	done
 
 snapshot:

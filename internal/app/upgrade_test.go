@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adhemukhlis/cln/internal/brew"
+	"github.com/adhemukhlis/cockpit/internal/brew"
 )
 
 // recordRuns returns a Runner that records each command line and fails on

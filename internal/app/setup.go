@@ -8,10 +8,10 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/adhemukhlis/cln/internal/brew"
+	"github.com/adhemukhlis/cockpit/internal/brew"
 )
 
-// brewDeps are the host dependencies of `cln setup` and `cln upgrade`, injected for tests.
+// brewDeps are the host dependencies of `cockpit setup` and `cockpit upgrade`, injected for tests.
 type brewDeps struct {
 	sys   brew.System
 	euid  int
@@ -20,10 +20,10 @@ type brewDeps struct {
 	run   brew.Runner
 }
 
-// runSetup implements `cln setup`: it installs Homebrew when it is missing.
-// It does not need `cln init` and never touches the working directory.
+// runSetup implements `cockpit setup`: it installs Homebrew when it is missing.
+// It does not need `cockpit init` and never touches the working directory.
 func runSetup(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) error {
-	flags := flag.NewFlagSet("cln setup", flag.ContinueOnError)
+	flags := flag.NewFlagSet("cockpit setup", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	yes := flags.Bool("yes", false, "install without the installer's confirmation prompt")
 	if err := flags.Parse(args); err != nil {

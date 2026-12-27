@@ -9,8 +9,8 @@ import (
 	"strings"
 )
 
-// ErrNeedRoot is returned when flushing requires root and cln is not root.
-var ErrNeedRoot = errors.New("flushing the DNS cache needs root; run: sudo cln flush-dns")
+// ErrNeedRoot is returned when flushing requires root and cockpit is not root.
+var ErrNeedRoot = errors.New("flushing the DNS cache needs root; run: sudo cockpit flush-dns")
 
 // Step is one command to run.
 type Step struct {
