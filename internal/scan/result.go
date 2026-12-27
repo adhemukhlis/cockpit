@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/adhemukhlis/cln/internal/jsonfile"
+	"github.com/adhemukhlis/cockpit/internal/jsonfile"
 )
 
 // ErrNoResult is returned by LoadResult when no result file exists yet.
-var ErrNoResult = errors.New("result.json not found; run `cln scan` first")
+var ErrNoResult = errors.New("result.json not found; run `cockpit scan` first")
 
-// ResultFileName is the file written by `cln scan`.
+// ResultFileName is the file written by `cockpit scan`.
 const ResultFileName = "result.json"
 
 // Result is the content of the result file: cleanup candidates as "~/" paths.

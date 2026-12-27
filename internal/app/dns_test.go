@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adhemukhlis/cln/internal/dns"
+	"github.com/adhemukhlis/cockpit/internal/dns"
 )
 
 func darwinSystem() dns.System {

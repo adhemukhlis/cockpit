@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/adhemukhlis/cln/internal/scan"
+	"github.com/adhemukhlis/cockpit/internal/scan"
 )
 
 func TestNewPlan(t *testing.T) {

@@ -7,11 +7,11 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/adhemukhlis/cln/internal/dns"
+	"github.com/adhemukhlis/cockpit/internal/dns"
 )
 
-// runDNS implements `cln flush-dns`: it flushes the host's DNS cache. It does
-// not need `cln init` and never touches the working directory, so running it
+// runDNS implements `cockpit flush-dns`: it flushes the host's DNS cache. It does
+// not need `cockpit init` and never touches the working directory, so running it
 // with sudo leaves no root-owned files behind.
 func runDNS(ctx context.Context, stdout io.Writer) error {
 	return flushDNS(ctx, stdout, dns.HostSystem(ctx, runtime.GOOS), os.Geteuid(), dns.Exec)

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/adhemukhlis/cln/internal/config"
-	"github.com/adhemukhlis/cln/internal/ignore"
-	"github.com/adhemukhlis/cln/internal/scan"
+	"github.com/adhemukhlis/cockpit/internal/config"
+	"github.com/adhemukhlis/cockpit/internal/ignore"
+	"github.com/adhemukhlis/cockpit/internal/scan"
 )
 
 func TestRun(t *testing.T) {
@@ -24,8 +24,8 @@ func TestRun(t *testing.T) {
 		wantErr    error
 		wantStdout string
 	}{
-		{name: "version command", args: []string{"version"}, wantStdout: "cln v1.2.3"},
-		{name: "version flag", args: []string{"-version"}, wantStdout: "cln v1.2.3"},
+		{name: "version command", args: []string{"version"}, wantStdout: "cockpit v1.2.3"},
+		{name: "version flag", args: []string{"-version"}, wantStdout: "cockpit v1.2.3"},
 		{name: "help", args: []string{"-h"}},
 		{name: "no command", args: nil, wantErr: ErrUsage},
 		{name: "unknown command", args: []string{"nope"}, wantErr: ErrUsage},

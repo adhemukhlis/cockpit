@@ -6,7 +6,7 @@ type Tool struct {
 	Path string `json:"path"`
 }
 
-// knownTools lists the runtimes cln detects, in the order they are reported.
+// knownTools lists the runtimes cockpit detects, in the order they are reported.
 func knownTools() []string {
 	return []string{"node", "bun"}
 }
